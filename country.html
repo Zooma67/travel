@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOOMA AIRLINES | وجهاتك للعالم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #05070a;
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e74c3c;
+        }
+
+        .city-section {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .city-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .description {
+            font-size: 1.2rem;
+            color: #eee;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .info-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #e74c3c;
+            border-right: 4px solid #e74c3c;
+            padding-right: 10px;
+        }
+
+        .tags {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tags li {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .price-cards {
+            display: flex;
+            gap: 15px;
+        }
+
+        .p-card {
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 110px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .eco {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .biz {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+        }
+
+        .first {
+            background: linear-gradient(135deg, #d35400, #e67e22);
+        }
+
+        .paris {
+            background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1600');
+        }
+
+        .dubai {
+            background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1600');
+        }
+
+        .tokyo {
+            background-image: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1600');
+        }
+
+        .london {
+            background-image: url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=1600');
+        }
+
+        .rome {
+            background-image: url('https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1600');
+        }
+
+        .maldives {
+            background-image: url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1600');
+        }
+
+        .newyork {
+            background-image: url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=1600');
+        }
+
+        .istanbul {
+            background-image: url('https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1600');
+        }
+
+        .sydney {
+            background-image: url('https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=1600');
+        }
+
+        .book-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: #e74c3c;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">ZOOMA <span>AIRLINES</span> 🇪🇬</div>
+        <div>وجهتك للعالم تكن هنا مع ZOOMA AIRLINES</div>
+    </nav>
+
+    <section class="city-section paris" id="paris">
+        <div class="content">
+            <h1>Paris 🇫🇷</h1>
+            <p class="description">عاصمة النور والفن، استمتع بجولات ساحرة بين متاحفها العريقة ومقاهيها الكلاسيكية.</p>
+            <h3>المعالم 🏛️</h3>
+            <ul class="tags">
+                <li>برج إيفل</li>
+                <li>متحف اللوفر</li>
+                <li>ديزني لاند</li>
+            </ul>
+            <div class="price-cards">
+                <div class="p-card eco">Economy<br>1200$</div>
+                <div class="p-card biz">Business <br>2200$</div>
+                <div class="p-card first">First Class <br>3500$</div>
+            </div>
+            <div>
+                <a href="booking.html?city=paris" class="book-btn">احجز الآن ✈</a>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="city-section dubai" id="dubai">
+        <div class="content">
+            <h1>Dubai 🇦🇪</h1>
+            <p class="description">مدينة الأحلام والرفاهية، حيث تعانق ناطحات السحاب سماء الصحراء العربية.</p>
+            <h3>المعالم 🏙️</h3>
+            <ul class="tags">
+                <li>برج خليفة</li>
+                <li>نخلة جميرا</li>
+                <li>برواز دبي</li>
+            </ul>
+            <div class="price-cards">
+                <div class="p-card eco">Economy<br>850$</div>
+                <div class="p-card biz">Business <br>1700$</div>
+                <div class="p-card first">First Class <br>3000$</div>
+            </div>
+            <div>
+                <a href="booking.html?city=dubai" class="book-btn">احجز الآن ✈</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="city-section tokyo" id="tokyo">
+        <div class="content">
+            <h1>TOKYO 🇯🇵</h1>
+            <p class="description">مزيج مذهل بين التكنولوجيا المستقبلية والتقاليد اليابانية الأصيلة.</p>
+            <h3>المعالم ⛩️</h3>
+            <ul class="tags">
+                <li>معبد سينسوجي</li>
+                <li>برج طوكيو</li>
+                <li>شيبويا</li>
+            </ul>
+            <div class="price-cards">
+                <div class="p-card eco">Economy<br>1500$</div>
+                <div class="p-card biz"> Business<br>2600$</div>
+                <div class="p-card first">First Class <br>4000$</div>
+            </div>
+            <div>
+                <a href="booking.html?city=tokyo" class="book-btn">احجز الآن ✈</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="city-section london" id="london">
+        <div class="content">
+            <h1>London 🇬🇧</h1>
+            <p class="description">مدينة الضباب والتاريخ، حيث تلتقي الحداثة بالقصور الملكية العريقة.</p>
+            <h3>المعالم 🕰️</h3>
+            <ul class="tags">
+                <li>بيج بن</li>
+                <li>عين لندن</li>
+                <li>قصر باكنغهام</li>
+            </ul>
+            <div class="price-cards">
+                <div class="p-card eco">Economy<br>1100$</div>
+                <div class="p-card biz">Business <br>2100$</div>
+                <div class="p-card first"> First Class<br>3400$</div>
+            </div>
+            <div>
+                <a href="booking.html?city=london" class="book-btn">احجز الآن ✈</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="city-section rome" id="rome">
+        <div class="content">
+            <h1>Roma 🇮🇹</h1>
+            <p class="description">المدينة الخالدة، متحف مفتوح يضم كنوزاً حضارية لا تقدر بثمن.</p>
+            <h3>المعالم 🏟️</h3>
+            <ul class="tags">
+                <li>الكولوسيوم</li>
+                <li>نافورة تريفي</li>
+                <li>الفاتيكان</li>
+            </ul>
+            <div class="price-cards">
+                <div class="p-card eco">Economy<br>950$</div>
+                <div class="p-card biz"> Business<br>1800$</div>
+                <div class="p-card first">First Class <br>2900$</div>
+            </div>
+            <div>
+                <a href="booking.html?city=rome" class="book-btn">احجز الآن ✈</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="city-section maldives" id="maldives">
+        <div class="content">
+            <h1>Maldive 🇲🇻</h1>
+            <p class="description">جنة استوائية هادئة، مياه فيروزية وخصوصية تامة للاسترخاء.</p>
+            <h3>المعالم 🏝️</h3>
+            <ul class="tags">
+                <li>المنتجعات العائمة</li>
+                <li>الغوص</li>
+                <li>شاطئ مالي</li>
+            </ul>
+            <div class="price-cards">
+                <div class="p-card eco">Economy<br>2000$</div>
+                <div class="p-card biz">Business <br>3500$</div>
+                <div class="p-card first">First Class <br>5500$</div>
+            </div>
+            <div><a href="booking.html?city=maldives" class="book-btn">احجز الآن ✈</a></div>
+        </div>
+    </section>
+
+    <section class="city-section newyork" id="newyork">
+        <div class="content">
+            <h1>New York 🇺🇸</h1>
+            <p class="description">المدينة التي لا تنام، مركز الاقتصاد والثقافة والفنون العالمي.</p>
+            <h3>المعالم 🗽</h3>
+            <ul class="tags">
+                <li>تمثال الحرية</li>
+                <li>تايمز سكوير</li>
+                <li>سنترال بارك</li>
+            </ul>
+            <div class="price-cards">
+                <div class="p-card eco">Economy<br>1800$</div>
+                <div class="p-card biz">Business <br>3200$</div>
+                <div class="p-card first"> First Class<br>4800$</div>
+            </div>
+            <div><a href="booking.html?city=newyork" class="book-btn">احجز الآن ✈</a></div>
+        </div>
+    </section>
+
+    <section class="city-section istanbul" id="istanbul">
+        <div class="content">
+            <h1>İstanbul 🇹🇷</h1>
+            <p class="description">حيث يلتقي الشرق بالغرب على ضفاف البوسفور الساحر.</p>
+            <h3>المعالم 🕌</h3>
+            <ul class="tags">
+                <li>آيا صوفيا</li>
+                <li>جامع السلطان أحمد</li>
+                <li>برج الفتاة</li>
+            </ul>
+            <div class="price-cards">
+                <div class="p-card eco">Economy<br>600$</div>
+                <div class="p-card biz">Business <br>1200$</div>
+                <div class="p-card first">First Class <br>2200$</div>
+            </div>
+            <div><a href="booking.html?city=istanbul" class="book-btn">احجز الآن ✈</a></div>
+        </div>
+    </section>
+
+
+    <section class="city-section sydney" id="sydney">
+        <div class="content">
+            <h1>Sydney 🇦🇺</h1>
+            <p class="description">بوابة أستراليا، حيث الطبيعة الخلابة ودار الأوبرا الشهيرة.</p>
+            <h3>المعالم 🎭</h3>
+            <ul class="tags">
+                <li>دار الأوبرا</li>
+                <li>جسر هاربور</li>
+                <li>شاطئ بونداي</li>
+            </ul>
+            <div class="price-cards">
+                <div class="p-card eco">Economy<br>2100$</div>
+                <div class="p-card biz">Business <br>3800$</div>
+                <div class="p-card first"> First Class<br>6000$</div>
+            </div>
+            <div><a href="booking.html?city=sydney" class="book-btn">احجز الآن ✈</a></div>
+        </div>
+    </section>
+
+</body>
+
+</html>

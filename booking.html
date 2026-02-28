@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOOMA AIRLINES | حجز الرحلة</title>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background-size:cover;
+        background-position:center;
+        background-attachment:fixed;
+        transition:0.5s;
+        color:white;
+    }
+
+    body::before{
+        content:'';
+        position:absolute;
+        top:0; left:0; right:0; bottom:0;
+        background:rgba(0,0,0,0.55);
+        z-index:0;
+    }
+
+    .form-box{
+        position:relative;
+        z-index:1;
+        background:rgba(255,255,255,0.05);
+        padding:30px;
+        border-radius:20px;
+        width:350px;
+        backdrop-filter:blur(10px);
+    }
+
+    h2{text-align:center; margin-bottom:20px; color:#e74c3c;}
+
+    input, select{
+        width:100%;
+        padding:10px;
+        margin:10px 0;
+        border:none;
+        border-radius:10px;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        background:#e74c3c;
+        border:none;
+        color:white;
+        font-weight:bold;
+        border-radius:10px;
+        cursor:pointer;
+        margin-top:10px;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#c0392b;
+        transform:scale(1.05);
+    }
+
+    .city-name{
+        text-align:center;
+        font-size:2rem;
+        margin-bottom:20px;
+        font-weight:bold;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+</style>
+</head>
+<body>
+
+<div class="form-box">
+    <div class="city-name" id="cityName">✈ حجز الرحلة</div>
+
+    <form>
+        <label>number phone </label>
+        <input type="tel" placeholder="write your number  " required>
+
+        <label> Travel Date</label>
+        <input type="date" required>
+
+        <label>Travel Class </label>
+        <select required>
+            <option>Economy</option>
+            <option>Business</option>
+            <option>First Class</option>
+        </select>
+
+        <label>number card</label>
+        <input type="text" placeholder="xxxx xxxx xxxx xxxx" required>
+
+        <button type="submit"> Confirm Booking ✅</button>
+    </form>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const city = params.get("city");
+
+    const backgrounds = {
+        paris: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1600",
+        dubai: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1600",
+        tokyo: "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1600",
+        london: "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=1600",
+        rome: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=1600",
+        maldives: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=1600",
+        newyork: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=1600",
+        istanbul: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?q=80&w=1600",
+        sydney: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=1600"
+    };
+
+    if(backgrounds[city]){
+        document.body.style.backgroundImage = `
+            linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+            url('${backgrounds[city]}')
+        `;
+        document.getElementById("cityName").innerText = `حجز رحلتك إلى ${city.toUpperCase()} ✈`;
+    }
+</script>
+
+</body>
+</html>
